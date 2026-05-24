@@ -1,0 +1,20 @@
+services:
+  parcelle-service:
+    build: .
+    container_name: parcelle-service
+    ports:
+      - "8000:8000"
+    environment:
+      - LOG_LEVEL=INFO
+      # Surcharge optionnelle des timeouts
+      # - GEOCODE_TIMEOUT=10.0
+      # - CADASTRE_TIMEOUT=15.0
+      # Seuil de confiance du géocodage (0.0 à 1.0)
+      # - GEOCODE_MIN_SCORE=0.4
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
